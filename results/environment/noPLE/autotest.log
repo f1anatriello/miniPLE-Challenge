@@ -1,0 +1,19 @@
+.Downloading 3b checkpoint (0.00 GB)
+.Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+Downloading 3b checkpoint (0.00 GB)
+..Downloading 3b checkpoint (0.00 GB)
+Downloaded and verified: /tmp/tmppa3lqd0j/baselines/3b/final_l3_mix.pt
+Already verified: /tmp/tmppa3lqd0j/baselines/3b/final_l3_mix.pt
+........
+PASS: frozen validation SHA256 53bd2ef52e4c723076e10644a8799e7283ee81f7b1beed196edc44581e88d6db
+
+PASS: frozen validation SHA256 53bd2ef52e4c723076e10644a8799e7283ee81f7b1beed196edc44581e88d6db
+............Prepared data and frozen validation/tokenizer verified: /tmp/tmp1ocpr4b3
+.....
+----------------------------------------------------------------------
+Ran 29 tests in 1.672s
+
+OK
+autotest OK: baseline 146.496.016, noPLE-25 139.791.560, nessun parametro PLE

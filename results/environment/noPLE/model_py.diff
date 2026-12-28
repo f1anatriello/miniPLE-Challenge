@@ -1,0 +1,66 @@
+diff --git a/model.py b/model.py
+index 4e1fcc0..a7bb891 100644
+--- a/model.py
++++ b/model.py
+@@ -81,9 +81,11 @@ class MiniPLEConfig:
+             raise ValueError("architecture_version must be 2")
+         for name in ("vocab_size", "max_seq_len", "n_layers", "d_model", "d_ff",
+                      "n_heads", "n_kv_heads", "head_dim", "local_window",
+-                     "ple_dim", "ce_chunk_size"):
++                     "ce_chunk_size"):
+             if getattr(self, name) <= 0:
+                 raise ValueError(f"{name} must be positive")
++        if self.ple_dim < 0:  # no-ple
++            raise ValueError("ple_dim must be >= 0 (0 = no PLE)")  # no-ple
+         if self.n_heads * self.head_dim > self.d_model:
+             raise ValueError("attention inner width must not exceed d_model in this repo")
+         if self.n_heads % self.n_kv_heads != 0:
+@@ -258,7 +260,7 @@ class MiniPLEBlock(nn.Module):
+         super().__init__()
+         self.attn = GQAAttention(cfg, is_local=is_local)
+         self.mlp = ReLU2MLP(cfg)
+-        self.ple = PLEInjection(cfg)
++        self.ple = PLEInjection(cfg) if cfg.ple_dim > 0 else None  # no-ple
+ 
+     def forward(
+         self,
+@@ -270,7 +272,8 @@ class MiniPLEBlock(nn.Module):
+     ) -> torch.Tensor:
+         x = x + self.attn(x, local_mask, kv_cache, cache_lengths).to(x.dtype)
+         x = x + self.mlp(x).to(x.dtype)
+-        x = x + self.ple(x, ple).to(x.dtype)
++        if self.ple is not None:  # no-ple
++            x = x + self.ple(x, ple).to(x.dtype)
+         return x
+ 
+ 
+@@ -293,11 +296,12 @@ class MiniPLE(nn.Module):
+         self.token_embedding = nn.Embedding(cfg.vocab_size, cfg.d_model)
+ 
+         # One packed lookup gives every token a distinct PLE vector per layer.
+-        self.ple_embedding = nn.Embedding(cfg.vocab_size, cfg.n_layers * cfg.ple_dim)
+-        self.ple_context_norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
+-        self.ple_context_proj = nn.Linear(
+-            cfg.d_model, cfg.n_layers * cfg.ple_dim, bias=False
+-        )
++        if cfg.ple_dim > 0:  # no-ple
++            self.ple_embedding = nn.Embedding(cfg.vocab_size, cfg.n_layers * cfg.ple_dim)
++            self.ple_context_norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
++            self.ple_context_proj = nn.Linear(
++                cfg.d_model, cfg.n_layers * cfg.ple_dim, bias=False
++            )
+ 
+         self.blocks = nn.ModuleList(
+             [
+@@ -369,7 +373,10 @@ class MiniPLE(nn.Module):
+         token_emb = self._cast_embedding_activation(self.token_embedding(input_ids))
+         x = token_emb * math.sqrt(self.cfg.d_model)
+         # Split once so backward assembles layer gradients together.
+-        layer_ples = self._build_ple(input_ids, token_emb).unbind(dim=2)
++        if self.cfg.ple_dim > 0:  # no-ple
++            layer_ples = self._build_ple(input_ids, token_emb).unbind(dim=2)
++        else:  # no-ple
++            layer_ples = [None] * self.cfg.n_layers
+         mask = self.local_mask[:t, :t]
+ 
+         for index, (block, layer_ple) in enumerate(zip(self.blocks, layer_ples)):

@@ -1,0 +1,52 @@
+{
+  "prompt": "The capital of France is",
+  "continuations": [
+    " Paris, a city that has been the center of political and cultural life for centuries. It is also the birthplace of the French Revolution, the first of its kind, and the birthplace of the French language. The capital of France is Paris, a city that has been the center of political and cultural life for centuries"
+  ],
+  "temperature": 0.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seconds_including_prefill": 1.2650153000140563,
+  "computed_tokens": 64,
+  "total_tokens_per_second": 50.59227346838324,
+  "tokens_per_second_per_sequence": 50.59227346838324
+}
+{
+  "prompt": "Once upon a time, a small robot",
+  "continuations": [
+    " was able to walk across the room, but it was too slow to move. It was able to move around the room, but it was too slow to move around the room. It was able to move around the room, but it was too slow to move around the room. It was able to move around the room"
+  ],
+  "temperature": 0.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seconds_including_prefill": 1.189253117016051,
+  "computed_tokens": 64,
+  "total_tokens_per_second": 53.815288843288535,
+  "tokens_per_second_per_sequence": 53.815288843288535
+}
+{
+  "prompt": "To make a cup of tea, first you",
+  "continuations": [
+    " need to make a cup of tea. You can make a cup of tea by pouring a cup of water into a glass of water. You can also make a cup of tea by pouring a cup of water into a glass of water. You can also make a cup of tea by pouring a cup of water into a glass"
+  ],
+  "temperature": 0.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seconds_including_prefill": 1.1933243530220352,
+  "computed_tokens": 64,
+  "total_tokens_per_second": 53.631688516138254,
+  "tokens_per_second_per_sequence": 53.631688516138254
+}
+{
+  "prompt": "The main cause of the seasons on Earth is",
+  "continuations": [
+    " the Earth\u2019s rotation. The Earth\u2019s axis is tilted at an angle of 23.5 degrees from the plane of the ecliptic. This means that the Earth\u2019s axis is tilted at an angle of 23.5 degrees from the plane of the ecliptic. This means that the Earth\u2019s axis is"
+  ],
+  "temperature": 0.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seconds_including_prefill": 1.1708644790342078,
+  "computed_tokens": 64,
+  "total_tokens_per_second": 54.66046766812045,
+  "tokens_per_second_per_sequence": 54.66046766812045
+}

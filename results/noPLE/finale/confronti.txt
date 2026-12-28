@@ -1,0 +1,6 @@
+runs/noPLE-25/final_l3_mix.pt - baselines/3b/final_l3_mix.pt | prime 128 (set ufficiale), n=128: -0.0402 [-0.0438, -0.0367], migliori 98% delle sequenze
+runs/noPLE-25/final_l3_mix.pt - baselines/3b/final_l3_mix.pt | tutte, n=2441: -0.0405 [-0.0413, -0.0397], migliori 98% delle sequenze
+runs/noPLE-25/final_l3_mix.pt - /workspace/checkpoints/R-like.pt | prime 128 (set ufficiale), n=128: +0.0029 [-0.0000, +0.0058], migliori 41% delle sequenze
+runs/noPLE-25/final_l3_mix.pt - /workspace/checkpoints/R-like.pt | tutte, n=2441: +0.0034 [+0.0027, +0.0041], migliori 42% delle sequenze
+/workspace/checkpoints/R-like.pt - baselines/3b/final_l3_mix.pt | prime 128 (set ufficiale), n=128: -0.0431 [-0.0467, -0.0395], migliori 98% delle sequenze
+/workspace/checkpoints/R-like.pt - baselines/3b/final_l3_mix.pt | tutte, n=2441: -0.0439 [-0.0447, -0.0431], migliori 99% delle sequenze

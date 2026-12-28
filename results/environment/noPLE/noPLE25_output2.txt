@@ -1,0 +1,16 @@
+nohup: ignoring input
+2026-12-27T21:25:10+00:00 === avvio noPLE-25 (GPU: NVIDIA GeForce RTX 3090, 595.112.13) ===
+torch 2.8.0+cu128 flash 2.8.3.post1 datasets 5.0.1
+2026-12-27T21:25:42+00:00 codice: patch applicate, test ufficiali e autotest OK
+2026-12-27T21:25:42+00:00 dati: SHA256 OK
+2026-12-27T21:25:42+00:00 baseline rivalutato: 3.0082439556717873 (dicembre: 3.0082439556717873)
+2026-12-27T21:25:42+00:00 memoria noPLE-25 senza checkpointing: ok, riservata 22.46 GiB, 0.732 s per micro-batch
+2026-12-27T21:25:42+00:00 noPLE-25: checkpointing = 0
+2026-12-27T21:25:42+00:00 noPLE-25 finita
+2026-12-27T21:25:45+00:00 noPLE-25: CE 2.967985510826111
+2026-12-27T21:32:32+00:00 noPLE-25: benchmark hellaswag 0.3376 | piqa 0.6464 | arc_easy 0.5404 | arc_challenge 0.2602
+2026-12-27T21:33:01+00:00 === RUN noPLE-25 COMPLETATA: ora CE per sequenza, confronti e campioni (circa 30-60 min). NON fermare il Pod. ===
+2026-12-27T21:33:14+00:00 finale: R-like caricato, sha256 OK
+2026-12-27T21:33:14+00:00 finale: /workspace/checkpoints/W-like.pt non presente: niente confronto appaiato con W-like su questa macchina
+2026-12-27T21:35:01+00:00 finale: baselines/3b/final_l3_mix.pt: CE prime 128 = 3.008192 | CE su 2441 = 3.029305 | 86 s
+2026-12-27T21:36:50+00:00 finale: runs/noPLE-25/final_l3_mix.pt: CE prime 128 = 2.967985 | CE su 2441 = 2.988813 | 90 s

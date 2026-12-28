@@ -1,0 +1,7 @@
+nproc: 256
+OMP_NUM_THREADS=non impostato
+torch.get_num_threads: 128 | cuda 12.8 | cudnn 91002
+Linux bb010eae0f52 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Python 3.12.3

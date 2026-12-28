@@ -1,0 +1,2 @@
+name, uuid, driver_version, power.limit [W], clocks.max.sm [MHz], persistence_mode
+NVIDIA GeForce RTX 3090, GPU-df06ac97-d448-d104-c668-af5b3f907c7b, 595.112.13, 350.00 W, 2100 MHz, Enabled

@@ -1,0 +1,3 @@
+baselines/3b/final_l3_mix.pt: CE prime 128 = 3.008192 | CE su 2441 = 3.029305 | 86 s
+runs/noPLE-25/final_l3_mix.pt: CE prime 128 = 2.967985 | CE su 2441 = 2.988813 | 90 s
+/workspace/checkpoints/R-like.pt: CE prime 128 = 2.965117 | CE su 2441 = 2.985392 | 111 s
