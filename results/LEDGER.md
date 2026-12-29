@@ -1,22 +1,29 @@
 # Experiment ledger
 
 All attempted runs, including pilots and failed attempts, with their compute cost. RTX 3090 runs were rented on
-RunPod at about 0.52 $/h. Rows marked TBD are still being collected from the team.
+RunPod at about 0.52 $/h.
 
-## Pilots on the 41M proxy (Kaggle T4, free)
+## Pilots on the 41M proxy (Kaggle, free)
 
 Proxy: 10 layers × 384, ple_dim 32, 41.1M parameters, 842,629,120 tokens (20.5 tokens per parameter), same
-schedule shape as the 3B run. Proxy numbers are only compared with each other, never with the official ones.
+recipe and schedule shape as the 3B run, fp16. Each GPU session had 2 × T4 and trained one run per GPU. Proxy
+numbers are only compared with each other, never with the official ones. Details and notebooks: `proxy/`
+(`proxy/README_proxy.md`). Session hours are the wall-clock duration recorded in each executed notebook.
 
-| # | Experiment | Variant | Seed | Final CE | Outcome | GPU-h |
-|---|---|---|---:|---:|---|---:|
-| P1 | Cooldown shape | linear (control) | 1337 | 3.5139 | reference | TBD |
-| P2 | Cooldown shape | 1 − x² (launched by mistake instead of (1 − x)²) | 1337 | 3.5161 | discarded, wrong shape | TBD |
-| P3 | Cooldown shape | 1 − √x | 1337 | 3.5186 | worse than linear | TBD |
-| P4 | Cooldown shape | linear (control) | 1338 | 3.5112 | seed noise 0.0027 | TBD |
-| P5 | Cooldown shape | 1 − √x and (1 − x)² branched from one checkpoint, LR floor side test | 1337, 1338 | see slides | both shapes worse than linear (+0.0045, +0.008) on both seeds: negative result, direction abandoned | TBD |
-| P6 | Depth/width at fixed PLE share (Annika, `proxy/depth_width_annika.ipynb`) | deep 18 × 320 vs wide 6 × 448, both ~41M parameters with a 26% PLE share, control 10 × 384 from P1 | 1337 | deep 3.4924, wide 3.5908 | deep better than the control (−0.022), wide clearly worse (+0.077): depth is the more promising direction | 0.85 (this notebook version) |
-| P7 | PLE reallocation (Ivan) | control, R (14 layers, ple_dim 8), W (wider MLP), D (depth only) | 1337, 1338 | see slides | R − control −0.055 / −0.050, W − control −0.027 / −0.026: chosen for the full runs | TBD |
+| # | Notebook | Experiment | Seeds | Outcome | Session h |
+|---|---|---|---|---|---:|
+| P0 | `00_data_sha256_check` | Rebuild the 3B training data (CPU) and check it against the baseline manifest | – | all 4 training files match: the supplied baseline is a valid control | 2.06 (CPU) |
+| P1 | `01_cooldown_A_control` | Control C, linear cooldown | 1337, 1338 | CE 3.5144 / 3.5121 | 7.84 |
+| P2 | `02_cooldown_B_shapes` | (1 − x)² and 1 − √x cooldowns vs a repeated linear one, from the end of the stable phase of P1 | 1337, 1338 | both shapes worse (+0.008, +0.0045): negative result, direction abandoned | 8.90 |
+| P3 | `03_cooldown_N_lr_floor` | LR floor at 10% of the peak on Muon, AdamW or both | 1337, 1338 | all within 0.0013 of linear: no gain | 11.42 |
+| P4 | `04_depth_width_pilot` | Deeper (18 × 320) and wider (6 × 448) proxy at similar parameter count | 1337 | deep 3.4924 (better), wide 3.5908 (worse) than C | 0.85 (last resumed version) |
+| P5 | `05_ple_zeroing_diagnosis` | Zero the static PLE table in trained checkpoints (no training) | – | CE +0.014 (proxy), +0.028 (3B baseline): table largely underused | 0.19 |
+| P6 | `06_R_reallocation_vs_gemma_scaling` | R (14 layers, ple_dim 8) and pleG (Gemma-style √ple_dim scaling) | 1337 | R −0.055, pleG −0.009 vs C | 10.54 |
+| P7 | `07_F_depth_vs_reallocation` | D (14 layers, ple_dim 23, narrower MLP) and W (10 layers, ple_dim 8, wider MLP) | 1337 | D −0.017, W −0.027 vs C | 10.37 |
+| P8 | `08_checkpoint_analysis` | Block skipping, PLE zeroing, paired differences on C, D, W, R, pleG (no training) | – | R − W −0.027, R − D −0.038, interaction −0.010 | 0.44 |
+| P9 | `09_S1_ple4_depth12` | R with ple_dim 4, R with 12 layers | 1337 | ple_dim 4 no gain (−0.001), 12 layers worse (+0.006): R shape confirmed | 11.43 |
+| P10 | `10_S2_second_seed` | R and W repeated | 1338 | R −0.050, W −0.026: ordering R < W < C holds, seed noise 0.001–0.0025 | 10.26 |
+| P11 | `11_demo_samples` | Text samples from baseline, R-like, W-like (4 fixed prompts, greedy) | 1337 | used for the demo, includes a failure case | 0.15 (CPU) |
 
 ## Checks before the full runs (local RTX 4060, Tars, no cost)
 
@@ -40,5 +47,5 @@ schedule shape as the 3B run. Proxy numbers are only compared with each other, n
 | | GPU-h | Cost |
 |---|---:|---:|
 | RTX 3090 (F1–F4) | about 49–50 | about 26 $ |
-| Kaggle T4 pilots | TBD | 0 $ |
+| Kaggle pilots (P0–P11) | 74.5 session hours, of which 71.6 on 2 × T4 (P1–P4, P6, P7, P9, P10) | 0 $ |
 | RTX 4060 checks | local | 0 $ |
