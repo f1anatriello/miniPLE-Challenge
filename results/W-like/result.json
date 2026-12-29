@@ -144,7 +144,7 @@
   "segments_and_interruptions": [
    "1 training segment, no resume"
   ],
-  "preprocessing_seconds": "data prepared once and checked against baselines/3b/data.sha256; not timed separately",
+  "preprocessing_seconds": "about 7400 s of CPU on Kaggle to rebuild the 3B data and check it against baselines/3b/data.sha256 (proxy/00_data_sha256_check, ledger P0); the data was then downloaded to the RTX 3090 and checked again (results/environment/sha256_3090.txt)",
   "peak_allocated_gib": 4.8,
   "peak_reserved_gib": "23.22 without checkpointing in the memory probe (too close to 24 GB, so the queue enabled checkpointing)"
  },
