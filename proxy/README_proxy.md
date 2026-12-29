@@ -38,7 +38,7 @@ Files are numbered in the order the experiments were run. The *Kaggle name* colu
 
 ## Source versions (no outputs)
 
-These are the versions we edited before running; the executed copies above hold the results.
+These are the versions we edited before running, in `source_versions/`; the executed copies above hold the results.
 
 | File | Original name | Executed as |
 |---|---|---|
