@@ -141,7 +141,7 @@ results/
   analizza_run.py        compares a run with the official baseline and produces charts/
   slide_charts.py, slide_charts/   charts used in the slides
   
-docs/                  presentation slides (presentation.pdf) and report
+docs/                  presentation slides (presentation.pdf) and report (Fantastic4_Report.pdf)
 ```
 
 ## Checkpoints
@@ -191,7 +191,7 @@ repository it is named noPLE.
 
 ## Report and slides
 
-- Report: [link]
+- Report: [view](docs/Fantastic4_Report.pdf) or [download the PDF](../../raw/main/docs/Fantastic4_Report.pdf)
 - Slides: [view](docs/presentation.pdf) or [download the PDF](../../raw/main/docs/presentation.pdf) (presentation of 18/12/2026)
 
 ## Acknowledgements
