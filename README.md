@@ -109,38 +109,39 @@ Details: `docs/analisi_noPLE.md` (in Italian) and `results/noPLE/result.json`.
 The folders follow the stages of the work.
 
 ```
-proxy/             notebooks of the pilots on the 41M proxy model (Kaggle T4): cooldown shape, depth/width
-setup/             everything needed before training
-  patch_shape.py     adds model-shape flags to train.py (layers, d_ff, ple_dim, attention pattern)
-  patch_nople.py     makes --ple-dim 0 remove the PLE branch entirely (model.py unchanged for ple_dim > 0)
-  prova_bench.py     short synthetic benchmark of memory and throughput
+proxy/                 notebooks of the pilots on the 41M proxy model (Kaggle T4): cooldown shape, depth/width
+
+setup/                 everything needed before training
+  patch_shape.py           adds model-shape flags to train.py (layers, d_ff, ple_dim, attention pattern)
+  patch_nople.py           makes --ple-dim 0 remove the PLE branch entirely (model.py unchanged for ple_dim > 0)
+  prova_bench.py           short synthetic benchmark of memory and throughput
   prova_integrita.sh, prepara_dati.sh, prova_gc_extra.sh, prova_riepilogo.py
-                     integrity test on a local RTX 4060 before renting the 3090 (environment, patches,
-                     memory and speed of the three configurations, evaluation of the official checkpoint)
-  bench_4060/        measurements from the integrity test
+                           integrity test on a local RTX 4060 before renting the 3090 (environment, patches, memory and speed of the 
+                           three configurations, evaluation of the official checkpoint)
+  bench_4060/              measurements from the integrity test
   
-training/          scripts used on the rented RTX 3090 (RunPod)
-  coda_R_W.sh        queue for the two main runs: R-like, then W-like, with memory probe and benchmarks
-  coda_noPLE.sh      queue for the no-PLE run: checks, memory probe, training, validation, benchmarks,
-                     per-sequence CE, paired comparisons, samples, packaging
-  noPLE/             helpers used by that queue (eval_per_seq.py, confronto.py, stato.sh)
-  coda_R_seed.sh     queue for the extra-seed rerun of R-like (not run)
-  train_shape.sh     official scripts/train.sh with the shape arguments appended
-  stato.sh           progress check during a run
+training/              scripts used on the rented RTX 3090 (RunPod)
+  coda_R_W.sh              queue for the two main runs: R-like, then W-like, with memory probe and benchmarks
+  coda_noPLE.sh            queue for the no-PLE run: checks, memory probe, training, validation, benchmarks,
+                           per-sequence CE, paired comparisons, samples, packaging
+  noPLE/                   helpers used by that queue (eval_per_seq.py, confronto.py, stato.sh)
+  coda_R_seed.sh           queue for the extra-seed rerun of R-like (not run)
+  train_shape.sh           official scripts/train.sh with the shape arguments appended
+  stato.sh                 progress check during a run
   
 results/
   R-like/, W-like/, noPLE/
-                     each with result.json (challenge metadata template), validation.json, evaluation.json
-                     (4 full benchmarks), metrics.jsonl, train.log, benchmarks.log, checkpoint SHA256,
-                     losses.png (official plot: training CE split by sampled-softmax candidate count, and
-                     validation CE) and charts/ (comparison with the baseline, in Italian)
-  LEDGER.md          all attempted runs (pilots, checks, full runs, failures) and total compute cost
-  noPLE/finale/      per-sequence CE, paired comparisons, samples, data metadata
-  environment/       pip freeze, GPU info, data SHA256, data_metadata.json, code diffs, queue log of the 3090 runs
-  analizza_run.py    compares a run with the official baseline and produces charts/
+                       each with result.json (challenge metadata template), validation.json, evaluation.json
+                       (4 full benchmarks), metrics.jsonl, train.log, benchmarks.log, checkpoint SHA256,
+                       losses.png (official plot: training CE split by sampled-softmax candidate count, and
+                       validation CE) and charts/ (comparison with the baseline, in Italian)
+  LEDGER.md              all attempted runs (pilots, checks, full runs, failures) and total compute cost
+  noPLE/finale/          per-sequence CE, paired comparisons, samples, data metadata
+  environment/           pip freeze, GPU info, data SHA256, data_metadata.json, code diffs, queue log of the 3090 runs
+  analizza_run.py        compares a run with the official baseline and produces charts/
   slide_charts.py, slide_charts/   charts used in the slides
   
-docs/              slides (miniPLE.pdf), report, architecture description and detailed analyses (in Italian)
+docs/                  slides (miniPLE.pdf), report, architecture description and detailed analyses (in Italian)
 ```
 
 ## Checkpoints
