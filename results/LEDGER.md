@@ -47,5 +47,5 @@ numbers are only compared with each other, never with the official ones. Details
 | | GPU-h | Cost |
 |---|---:|---:|
 | RTX 3090 (F1–F4) | about 49–50 | about 26 $ |
-| Kaggle pilots (P0–P11) | 74.5 session hours, of which 71.6 on 2 × T4 (P1–P4, P6, P7, P9, P10) | 0 $ |
+| Kaggle pilots (P0–P11) | 74.5 session hours, of which 71.6 on 2 × T4 (P1–P4, P6, P7, P9, P10): ≈144 T4 GPU-hours, plus earlier versions of P4 not recorded (about 150 in total) | 0 $ |
 | RTX 4060 checks | local | 0 $ |
