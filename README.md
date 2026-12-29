@@ -118,6 +118,7 @@ setup/             everything needed before training
                      integrity test on a local RTX 4060 before renting the 3090 (environment, patches,
                      memory and speed of the three configurations, evaluation of the official checkpoint)
   bench_4060/        measurements from the integrity test
+  
 training/          scripts used on the rented RTX 3090 (RunPod)
   coda_R_W.sh        queue for the two main runs: R-like, then W-like, with memory probe and benchmarks
   coda_noPLE.sh      queue for the no-PLE run: checks, memory probe, training, validation, benchmarks,
@@ -126,6 +127,7 @@ training/          scripts used on the rented RTX 3090 (RunPod)
   coda_R_seed.sh     queue for the extra-seed rerun of R-like (not run)
   train_shape.sh     official scripts/train.sh with the shape arguments appended
   stato.sh           progress check during a run
+  
 results/
   R-like/, W-like/, noPLE/
                      each with result.json (challenge metadata template), validation.json, evaluation.json
@@ -137,6 +139,7 @@ results/
   environment/       pip freeze, GPU info, data SHA256, data_metadata.json, code diffs, queue log of the 3090 runs
   analizza_run.py    compares a run with the official baseline and produces charts/
   slide_charts.py, slide_charts/   charts used in the slides
+  
 docs/              slides (miniPLE.pdf), report, architecture description and detailed analyses (in Italian)
 ```
 
