@@ -1,6 +1,7 @@
 <p align="center">
   <img src="1.jpg" alt="Team Fantastic Four banner" width="700">
 </p>
+
 # miniPLE Challenge - To PLE or Not To PLE? 🎭
 Project for the course *Foundations of Data Science* (Sapienza University of Rome, A.Y. 2026/27).
 
