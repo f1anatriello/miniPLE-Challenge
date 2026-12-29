@@ -8,7 +8,7 @@
  "command": "SHAPE_ARGS='--n-layers 18 --ple-dim 8 --d-ff 4590 --attention-pattern GGLLLGLLLGLLLGLLLG --grad-checkpointing' OUT_DIR=runs/W-like DATA_DIR=data/ultrafineweb_3b bash scripts/train_shape.sh  (orchestrated by training/coda_R_W.sh fase2)",
  "seed": 1337,
  "starting_condition": "random initialization",
- "base_checkpoint_sha256": null,
+ "base_checkpoint_sha256": "not applicable (trained from scratch, seed 1337)",
  "inherited_training_tokens": 0,
  "parameters": {
   "unique_total_during_training": 146504224,
@@ -138,13 +138,13 @@
  },
  "timing": {
   "definition": "trainer start event to complete event in metrics.jsonl (monotonic per trainer); cold compile cache on a fresh pod",
-  "process_to_target_seconds": null,
+  "process_to_target_seconds": "not applicable (Track A compares the exact-budget final checkpoint)",
   "training_start_to_target_seconds": 60720.5,
   "compile_cache_policy": "cold (new pod)",
   "segments_and_interruptions": [
    "1 training segment, no resume"
   ],
-  "preprocessing_seconds": null,
+  "preprocessing_seconds": "data prepared once and checked against baselines/3b/data.sha256; not timed separately",
   "peak_allocated_gib": 4.8,
   "peak_reserved_gib": "23.22 without checkpointing in the memory probe (too close to 24 GB, so the queue enabled checkpointing)"
  },
@@ -158,7 +158,7 @@
  },
  "correctness_checks": [
   "integrity test on RTX 4060 before the run: official checks and unit tests pass after patch_shape.py, baseline unchanged (146,496,016 params), official 3B checkpoint re-evaluated (setup/bench_4060, riepilogo.txt)",
-  "parameter count 146,504,224 inside the \u00b110% band",
+  "parameter count 146,504,224 inside the ±10% band",
   "trainer final CE equals frozen evaluator CE",
   "assignment baseline re-evaluated on the same GPU: 3.0082439556717873 (results/environment/baseline_validation.json)",
   "data SHA256 match baselines/3b/data.sha256"

@@ -8,7 +8,7 @@
  "command": "SHAPE_ARGS='--n-layers 25 --ple-dim 0 --d-ff 3072 --attention-pattern GGLLLGLLLGLLLGLLLGLLLGLLG' OUT_DIR=runs/noPLE-25 DATA_DIR=data/ultrafineweb_3b bash scripts/train_shape.sh  (orchestrated by coda_noPLE25.sh)",
  "seed": 1337,
  "starting_condition": "random initialization",
- "base_checkpoint_sha256": null,
+ "base_checkpoint_sha256": "not applicable (trained from scratch, seed 1337)",
  "inherited_training_tokens": 0,
  "parameters": {
   "unique_total_during_training": 139791560,
@@ -141,14 +141,14 @@
  },
  "timing": {
   "definition": "trainer start event to complete event in metrics.jsonl (monotonic per trainer); cold compile cache on a fresh pod",
-  "process_to_target_seconds": null,
+  "process_to_target_seconds": "not applicable (Track A compares the exact-budget final checkpoint)",
   "training_start_to_target_seconds": 48740.6,
   "compile_cache_policy": "cold (new pod)",
   "segments_and_interruptions": [
    "1 training segment, no resume",
    "evaluation rerun on 2026-12-27 after the tokenizers fix (training untouched)"
   ],
-  "preprocessing_seconds": null,
+  "preprocessing_seconds": "data prepared once and checked against baselines/3b/data.sha256; not timed separately",
   "peak_allocated_gib": 22.61,
   "peak_reserved_gib": "22.46 (memory probe at micro-batch 20, full softmax; train.log logs allocated only)"
  },
