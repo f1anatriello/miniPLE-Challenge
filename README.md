@@ -1,7 +1,7 @@
 # miniPLE Challenge - To PLE or Not To PLE? 🎭
 Project for the course *Foundations of Data Science* (Sapienza University of Rome, A.Y. 2026/27).
 
-**Team Fantastic Four**  -- Annika Unmußig, Francesco Anatriello, Valentina Foschi, Ivan Dalla Ragione.
+**Team Fantastic Four**  -- Annika Unmüßig, Francesco Anatriello, Valentina Foschi, Ivan Dalla Ragione.
 
 This repository contains the code, scripts and results of our submission to the
 [miniPLE Challenge](https://github.com/spindro/miniple-challenge), Track A (lowest validation loss for the same
