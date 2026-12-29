@@ -109,6 +109,7 @@ Details: `docs/analisi_noPLE.md` (in Italian) and `results/noPLE/result.json`.
 The folders follow the stages of the work.
 
 ```
+proxy/             notebooks of the pilots on the 41M proxy model (Kaggle T4): cooldown shape, depth/width
 setup/             everything needed before training
   patch_shape.py     adds model-shape flags to train.py (layers, d_ff, ple_dim, attention pattern)
   patch_nople.py     makes --ple-dim 0 remove the PLE branch entirely (model.py unchanged for ple_dim > 0)

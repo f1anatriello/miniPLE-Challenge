@@ -15,7 +15,8 @@ schedule shape as the 3B run. Proxy numbers are only compared with each other, n
 | P3 | Cooldown shape | 1 − √x | 1337 | 3.5186 | worse than linear | TBD |
 | P4 | Cooldown shape | linear (control) | 1338 | 3.5112 | seed noise 0.0027 | TBD |
 | P5 | Cooldown shape | 1 − √x and (1 − x)² branched from one checkpoint, LR floor side test | 1337, 1338 | see slides | both shapes worse than linear (+0.0045, +0.008) on both seeds: negative result, direction abandoned | TBD |
-| P6 | Depth/width | control, R (14 layers, ple_dim 8), W (wider MLP), D (depth only) | 1337, 1338 | see slides | R − control −0.055 / −0.050, W − control −0.027 / −0.026: chosen for the full runs | TBD |
+| P6 | Depth/width at fixed PLE share (Annika, `proxy/depth_width_annika.ipynb`) | deep 18 × 320 vs wide 6 × 448, both ~41M parameters with a 26% PLE share, control 10 × 384 from P1 | 1337 | deep 3.4924, wide 3.5908 | deep better than the control (−0.022), wide clearly worse (+0.077): depth is the more promising direction | 0.85 (this notebook version) |
+| P7 | PLE reallocation (Ivan) | control, R (14 layers, ple_dim 8), W (wider MLP), D (depth only) | 1337, 1338 | see slides | R − control −0.055 / −0.050, W − control −0.027 / −0.026: chosen for the full runs | TBD |
 
 ## Checks before the full runs (local RTX 4060, Tars, no cost)
 
