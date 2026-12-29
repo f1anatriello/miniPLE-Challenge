@@ -102,7 +102,7 @@ gradient checkpointing (22.6 GiB peak), so it trained in 13.5 h instead of 17.6 
   `Tokenizer.get_vocab_size`. Training does not use the tokenizer; benchmarks were rerun after pinning
   `tokenizers==0.23.2`, the version of the official baseline.
 
-Details: `docs/analisi_noPLE.md` (in Italian) and `results/noPLE/result.json`.
+Details: `results/noPLE/result.json`.
 
 ## Repository structure
 
@@ -141,7 +141,7 @@ results/
   analizza_run.py        compares a run with the official baseline and produces charts/
   slide_charts.py, slide_charts/   charts used in the slides
   
-docs/                  slides (miniPLE.pdf), report, architecture description and detailed analyses (in Italian)
+docs/                  presentation slides (miniPLE.pdf) and report
 ```
 
 ## Checkpoints
