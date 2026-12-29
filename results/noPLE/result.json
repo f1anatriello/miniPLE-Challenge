@@ -28,7 +28,7 @@
   "nonpadding_token_exposures": 2999910400,
   "replayed_tokens": 0,
   "auxiliary_prediction_events": 0,
-  "sft_unmasked_response_tokens": null
+  "sft_unmasked_response_tokens": "not applicable (no SFT, Track A pretraining only)"
  },
  "training": {
   "effective_batch_tokens": 163840,
